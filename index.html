@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Анатомия 1 секунды опыта: от стимула к Папанче</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070B19;
+      --card-bg: rgba(15, 23, 42, 0.82);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      
+      --rupa: #38BDF8;
+      --rupa-glow: rgba(56, 189, 248, 0.35);
+      
+      --nama: #FDE047;
+      --nama-glow: rgba(253, 224, 71, 0.35);
+      
+      --reactive: #EF4444;
+      --reactive-glow: rgba(239, 68, 68, 0.45);
+      
+      --mindful: #10B981;
+      --mindful-glow: rgba(16, 185, 129, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 60%),
+        radial-gradient(circle at 80% 100%, rgba(239, 68, 68, 0.06) 0%, transparent 50%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h1 span.badge {
+      font-size: 11px;
+      font-family: 'Fira Code', monospace;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--rupa);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-weight: 600;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 13px;
+      max-width: 1050px;
+      line-height: 1.5;
+    }
+
+    /* CONTROLS BAR */
+    .controls-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .playback-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button.btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    button.btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    button.btn-primary {
+      background: #2563EB;
+      border-color: #3B82F6;
+    }
+    button.btn-primary:hover {
+      background: #1D4ED8;
+    }
+
+    .speed-selector {
+      display: flex;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      padding: 2px;
+      border: 1px solid var(--card-border);
+    }
+
+    .speed-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: 'Fira Code', monospace;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .speed-btn.active {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* MODE TOGGLE */
+    .mode-toggle-group {
+      display: flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+    }
+
+    .mode-option {
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+      color: var(--text-muted);
+    }
+
+    .mode-option.active.reactive {
+      background: var(--reactive);
+      color: #fff;
+      box-shadow: 0 0 16px var(--reactive-glow);
+    }
+
+    .mode-option.active.mindful {
+      background: var(--mindful);
+      color: #fff;
+      box-shadow: 0 0 16px var(--mindful-glow);
+    }
+
+    /* SCRUBBER & TIMELINE */
+    .scrubber-container {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scrubber-track {
+      position: relative;
+      width: 100%;
+      height: 38px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      display: flex;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .timeline-segments {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      pointer-events: none;
+    }
+
+    .timeline-segment-label {
+      border-right: 1px dashed rgba(255, 255, 255, 0.12);
+      padding: 4px 8px;
+      font-size: 10px;
+      font-family: 'Fira Code', monospace;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.2;
+    }
+
+    .timeline-segment-label:last-child {
+      border-right: none;
+    }
+
+    .timeline-segment-label strong {
+      color: #E2E8F0;
+      font-size: 11px;
+    }
+
+    .playhead-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.15) 0%, rgba(239, 68, 68, 0.25) 100%);
+      pointer-events: none;
+      transition: background 0.3s ease;
+    }
+
+    .playhead-fill.mindful-flow {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.15) 0%, rgba(16, 185, 129, 0.25) 100%);
+    }
+
+    .playhead-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: #FFFFFF;
+      box-shadow: 0 0 10px #FFFFFF, 0 0 20px var(--rupa);
+      left: 0%;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+
+    .time-readout {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .current-ms {
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFF;
+    }
+
+    /* 4-FRAME MAIN GRID */
+    .frames-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      position: relative;
+    }
+
+    @media (max-width: 1200px) {
+      .frames-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .frame-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transition: all 0.3s ease;
+      min-height: 600px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .frame-card.active {
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.15);
+    }
+
+    .frame-header {
+      padding: 10px 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .frame-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .frame-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .frame-tag {
+      font-size: 10px;
+      font-family: 'Fira Code', monospace;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+
+    .frame-subtitle {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.3;
+      font-style: italic;
+    }
+
+    /* SPLIT CONTAINER (RUPA / NAMA) */
+    .frame-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+
+    .split-col {
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .rupa-col {
+      border-right: 1px dashed rgba(255, 255, 255, 0.1);
+      background: rgba(14, 165, 233, 0.02);
+    }
+
+    .nama-col {
+      background: rgba(250, 204, 21, 0.02);
+    }
+
+    .col-header {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 4px;
+      margin-bottom: 2px;
+    }
+
+    .col-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .rupa-label { color: var(--rupa); }
+    .nama-label { color: var(--nama); }
+
+    .col-sub {
+      font-size: 9px;
+      color: var(--text-muted);
+      font-family: 'Fira Code', monospace;
+    }
+
+    .col-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    /* PHASSA SPARK NODE */
+    .phassa-spark-node {
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFFFF 20%, #F59E0B 70%, transparent 100%);
+      box-shadow: 0 0 24px #F59E0B, 0 0 10px #FFFFFF;
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .phassa-spark-node::after {
+      content: 'ПХАССА';
+      position: absolute;
+      bottom: -13px;
+      font-size: 8px;
+      font-family: 'Fira Code', monospace;
+      font-weight: 700;
+      color: #FDE047;
+      text-shadow: 0 0 6px #000;
+      letter-spacing: 0.5px;
+    }
+    .phassa-spark-node.active {
+      transform: translate(-50%, -50%) scale(1.35);
+      opacity: 1;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    /* STAGE ITEM CARDS */
+    .stage-item {
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 7px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      opacity: 0.22;
+      transform: translateY(3px);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+
+    .stage-item:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .stage-item.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stage-item.highlight-rupa {
+      border-color: var(--rupa);
+      box-shadow: 0 0 10px var(--rupa-glow);
+    }
+
+    .stage-item.highlight-nama {
+      border-color: var(--nama);
+      box-shadow: 0 0 10px var(--nama-glow);
+    }
+
+    .stage-item.highlight-reactive {
+      border-color: var(--reactive);
+      box-shadow: 0 0 12px var(--reactive-glow);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .stage-item.highlight-mindful {
+      border-color: var(--mindful);
+      box-shadow: 0 0 12px var(--mindful-glow);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .item-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .item-desc {
+      font-size: 9.5px;
+      color: #CBD5E1;
+      line-height: 1.35;
+    }
+
+    /* SANKHARA / FACTORS CONTAINER */
+    .factors-box {
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: all 0.3s ease;
+      opacity: 0.22;
+      transform: translateY(4px);
+      cursor: pointer;
+    }
+
+    .factors-box:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .factors-box.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .factors-box.reactive {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--reactive);
+      box-shadow: 0 0 14px var(--reactive-glow);
+    }
+
+    .factors-box.mindful {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--mindful);
+      box-shadow: 0 0 14px var(--mindful-glow);
+    }
+
+    .factors-box-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .factors-box.reactive .factors-box-title { color: #FCA5A5; }
+    .factors-box.mindful .factors-box-title { color: #6EE7B7; }
+
+    .factors-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 9.5px;
+      line-height: 1.3;
+    }
+    .factor-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    /* PAPANCHA / SAMADHI CONTAINER (FRAME 4) */
+    .papancha-box {
+      border-radius: 8px;
+      padding: 8px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0.22;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .papancha-box.revealed {
+      opacity: 1;
+    }
+    .papancha-box.reactive {
+      border-color: rgba(239, 68, 68, 0.4);
+      background: rgba(0, 0, 0, 0.45);
+    }
+    .papancha-box.mindful {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.08);
+      box-shadow: 0 0 14px var(--mindful-glow);
+    }
+
+    .thought-bubble {
+      font-size: 9.5px;
+      padding: 5px 7px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.5);
+      border-left: 3px solid var(--reactive);
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: all 0.25s ease;
+      line-height: 1.3;
+    }
+    .thought-bubble.shown {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .thought-bubble.mindful-flow {
+      border-left-color: var(--mindful);
+      color: #A7F3D0;
+      font-style: italic;
+    }
+
+    /* VERDICT BANNER */
+    .culmination-verdict {
+      padding: 8px;
+      border-radius: 7px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.3s ease;
+    }
+    .culmination-verdict.shown {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .verdict-samsara {
+      background: rgba(239, 68, 68, 0.25);
+      border: 1px solid var(--reactive);
+      color: #FECACA;
+      box-shadow: 0 0 16px var(--reactive-glow);
+    }
+    .verdict-nirodha {
+      background: rgba(16, 185, 129, 0.25);
+      border: 1px solid var(--mindful);
+      color: #A7F3D0;
+      box-shadow: 0 0 16px var(--mindful-glow);
+    }
+
+    /* DYNAMIC RED ARROW SVG OVERLAY */
+    .arrow-svg-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+      overflow: visible;
+    }
+
+    .second-arrow-path {
+      stroke: var(--reactive);
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      filter: drop-shadow(0 0 8px var(--reactive));
+      transition: opacity 0.2s ease;
+    }
+
+    .arrow-badge-pill {
+      position: absolute;
+      background: rgba(239, 68, 68, 0.95);
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      box-shadow: 0 0 14px var(--reactive-glow);
+      pointer-events: none;
+      z-index: 35;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.9);
+      transition: all 0.25s ease;
+      text-align: center;
+      max-width: 250px;
+      line-height: 1.25;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .arrow-badge-pill.shown {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* POPUP DHARMA MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: #0F172A;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 540px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      transform: scale(0.95);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFF;
+    }
+
+    .modal-pali {
+      font-size: 12px;
+      font-family: 'Fira Code', monospace;
+      color: var(--nama);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #CBD5E1;
+    }
+
+    .modal-section {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid #3B82F6;
+    }
+
+    .modal-section strong {
+      display: block;
+      color: #FFF;
+      font-size: 11px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="header-top">
+        <h1>
+          Анатомия одной секунды опыта
+          <span class="badge">0 – 1000 мс</span>
+        </h1>
+        <div class="mode-toggle-group">
+          <div class="mode-option active reactive" id="modeReactiveBtn" title="Слепой автопилот эго-защиты">
+            <span>⚡ Реактивный (Айонисо)</span>
+          </div>
+          <div class="mode-option" id="modeMindfulBtn" title="Осознанный отклик без присвоения">
+            <span>🌿 Осознанный (Йонисо)</span>
+          </div>
+        </div>
+      </div>
+      <p class="subtitle">
+        Интерактивная нейрофеноменология 5 скандх в перцептивном цикле: от акустической волны смешка до укола стыда и мысленного шквала Папанчи.<br>
+        Шкала 4×250 мс и задержка внутри кадра условны для разбора сложного социального триггера (в реальном опыте факторы кадра со-возникают, а простое распознавание объекта идёт быстрее ~100–150 мс).
+        Кликните на любой элемент для раскрытия информации.
+      </p>
+    </header>
+
+    <!-- CONTROLS & TIMELINE -->
+    <div class="controls-panel">
+      <div class="controls-row">
+        <div class="playback-buttons">
+          <button class="btn btn-primary" id="playBtn">
+            <span id="playIcon">▶</span>
+            <span id="playLabel">Старт</span>
+          </button>
+          <button class="btn" id="resetBtn">↺ Сброс</button>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span style="font-size:12px; color:var(--text-muted);">Скорость:</span>
+          <div class="speed-selector">
+            <button class="speed-btn active" data-speed="0.1">0.1x (Slow-Mo)</button>
+            <button class="speed-btn" data-speed="0.5">0.5x</button>
+            <button class="speed-btn" data-speed="1.0">1.0x (Реалтайм)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCRUBBER -->
+      <div class="scrubber-container">
+        <div class="scrubber-track" id="scrubberTrack">
+          <div class="playhead-fill" id="playheadFill"></div>
+          <div class="timeline-segments">
+            <div class="timeline-segment-label">
+              <strong>КАДР 1: 0–250 мс</strong>
+              <span>Слуховой контакт</span>
+            </div>
+            <div class="timeline-segment-label">
+              <strong>КАДР 2: 250–500 мс</strong>
+              <span>Распознавание смешка</span>
+            </div>
+            <div class="timeline-segment-label">
+              <strong>КАДР 3: 500–750 мс</strong>
+              <span id="seg3_label">Развилка и Укол стыда</span>
+            </div>
+            <div class="timeline-segment-label">
+              <strong>КАДР 4: 750–1000 мс</strong>
+              <span id="seg4_label">Финал — Папанча / Ниродха</span>
+            </div>
+          </div>
+          <div class="playhead-line" id="playheadLine"></div>
+        </div>
+        <div class="time-readout">
+          <span>Смещение: <span class="current-ms" id="currentMsLabel">0</span> мс / 1000 мс</span>
+          <span id="currentStatusText" style="color:var(--rupa);">Ожидание стимула</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 FRAMES CONTAINER -->
+    <div class="frames-grid" id="framesGrid">
+
+      <!-- DYNAMIC SVG FOR THE RED ARROW (FRAME 3 NAMA -> FRAME 4 NAMA) -->
+      <svg class="arrow-svg-overlay" id="arrowOverlay">
+        <defs>
+          <marker id="arrowhead" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+            <polygon id="arrowheadPolygon" points="0 0, 5 2.5, 0 5" fill="#EF4444" style="opacity: 0;" />
+          </marker>
+        </defs>
+        <path id="secondArrowPath" class="second-arrow-path" d="" />
+      </svg>
+      <div class="arrow-badge-pill" id="arrowBadge">
+        Уязвленный аффект Кадра 3 становится входящим топливом для мысленной жвачки Кадра 4
+      </div>
+
+      <!-- FRAME 1 -->
+      <div class="frame-card" id="frame1">
+        <div class="frame-header">
+          <div class="frame-header-top">
+            <div class="frame-title"><span style="color:var(--rupa);">●</span> КАДР 1: Слуховой контакт</div>
+            <div class="frame-tag">0 – 250 мс</div>
+          </div>
+          <div class="frame-subtitle">«Сырая регистрация акустического стимула: частоты без смысла»</div>
+        </div>
+        <div class="frame-body">
+          <div class="phassa-spark-node" id="phassa1" onclick="openModal('f1_phassa')" title="Пхасса: звуковая волна + улитка + слуховое сознание"></div>
+
+          <!-- RUPA -->
+          <div class="split-col rupa-col">
+            <div class="col-header">
+              <span class="col-label rupa-label">Рупа (Физика)</span>
+              <span class="col-sub">Сота-двара</span>
+            </div>
+            <div class="col-content">
+              <div class="stage-item" id="f1_r1" onclick="openModal('f1_r1')">
+                <div class="item-name">Акустический фронт</div>
+                <div class="item-desc">Колебания воздуха от чужих связок бьют по барабанной перепонке.</div>
+              </div>
+
+              <div class="stage-item" id="f1_r2" onclick="openModal('f1_r2')">
+                <div class="item-name">Сенсорный тракт</div>
+                <div class="item-desc">Улитка (Сота-пасада) → Ствол мозга → МКТ таламуса → Кора A1.</div>
+              </div>
+
+              <div class="stage-item" id="f1_r3" onclick="openModal('f1_r3')">
+                <div class="item-name">Инерция Рупы</div>
+                <div class="item-desc">Нейрохимический след колебаний волосковых клеток затухает.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NAMA -->
+          <div class="split-col nama-col">
+            <div class="col-header">
+              <span class="col-label nama-label">Нама (Опыт)</span>
+              <span class="col-sub">Сота-винньяна</span>
+            </div>
+            <div class="col-content">
+              <div class="stage-item" id="f1_n1" onclick="openModal('f1_n1')">
+                <div class="item-name">[Винньяна] Сота-винньяна</div>
+                <div class="item-desc">Чистый акт слуховой регистрации. Факт звука. Без концепций и оценок.</div>
+              </div>
+
+              <div class="stage-item" id="f1_n2" onclick="openModal('f1_n2')">
+                <div class="item-name">[Ведана] Упеккха-ведана</div>
+                <div class="item-desc">Нейтральный аппаратный тон: сырые частоты сами по себе нейтральны.</div>
+              </div>
+
+              <div class="stage-item" id="f1_n3" onclick="openModal('f1_n3')">
+                <div class="item-name">[Саннья] Схватывание признака</div>
+                <div class="item-desc">Нимитта: фиксация частотных перепадов и прерывистого ритма.</div>
+              </div>
+
+              <div class="stage-item" id="f1_n4" onclick="openModal('f1_n4')">
+                <div class="item-name">[Санкхара] Четана</div>
+                <div class="item-desc">Импульс ориентировочного рефлекса уха в сторону источника звука.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRAME 2 -->
+      <div class="frame-card" id="frame2">
+        <div class="frame-header">
+          <div class="frame-header-top">
+            <div class="frame-title"><span style="color:var(--nama);">●</span> КАДР 2: Распознавание смешка</div>
+            <div class="frame-tag">250 – 500 мс</div>
+          </div>
+          <div class="frame-subtitle">«Врата ума (Мано-двара 1): рождение концепта насмешки»</div>
+        </div>
+        <div class="frame-body">
+          <div class="phassa-spark-node" id="phassa2" onclick="openModal('f2_phassa')" title="Пхасса: ментальный контакт ума с акустическим образом памяти"></div>
+
+          <!-- RUPA -->
+          <div class="split-col rupa-col">
+            <div class="col-header">
+              <span class="col-label rupa-label">Рупа (Субстрат)</span>
+              <span class="col-sub">Кора / Таламус</span>
+            </div>
+            <div class="col-content">
+              <div class="stage-item" id="f2_r1" onclick="openModal('f2_r1')">
+                <div class="item-name">Ассоциативная кора</div>
+                <div class="item-desc">Верхняя височная борозда (STS) и височно-теменной узел (TPJ).</div>
+              </div>
+
+              <div class="stage-item" id="f2_r2" onclick="openModal('f2_r2')">
+                <div class="item-name">Рабочее пространство (PGNW)</div>
+                <div class="item-desc">Синхронизация коры: акустический паттерн выходит в осознание.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NAMA -->
+          <div class="split-col nama-col">
+            <div class="col-header">
+              <span class="col-label nama-label">Нама (Опыт)</span>
+              <span class="col-sub">Мано-двара 1</span>
+            </div>
+            <div class="col-content">
+              <div class="stage-item" id="f2_n1" onclick="openModal('f2_n1')">
+                <div class="item-name">[Винньяна] Мано-винньяна</div>
+                <div class="item-desc">Ментальное сознание: образ звука переведен в когнитивный код.</div>
+              </div>
+
+              <div class="stage-item" id="f2_n2" onclick="openModal('f2_n2')">
+                <div class="item-name">[Ведана] Предварительный тон</div>
+                <div class="item-desc">Легкий сдвиг в неприятное при сличении с базой социальной угрозы.</div>
+              </div>
+
+              <div class="stage-item" id="f2_n3" onclick="openModal('f2_n3')">
+                <div class="item-name">[Саннья] Панньятти</div>
+                <div class="item-desc">Ярлык: признаки склеиваются в концепт «Едкий смешок за спиной».</div>
+              </div>
+
+              <div class="stage-item" id="f2_n4" onclick="openModal('f2_n4')">
+                <div class="item-name">[Санкхара] Четана + Витакка</div>
+                <div class="item-desc">Волевой импульс и направление ума на выявление источника смеха.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRAME 3 -->
+      <div class="frame-card" id="frame3">
+        <div class="frame-header">
+          <div class="frame-header-top">
+            <div class="frame-title">
+              <span style="color:#F97316;" id="f3_dot">●</span>
+              <span id="f3_title_text">КАДР 3: Развилка и Укол стыда</span>
+            </div>
+            <div class="frame-tag">500 – 750 мс</div>
+          </div>
+          <div class="frame-subtitle" id="f3_subtitle">«Врата ума (Мано-двара 2): смешок накладывается на образ Себя»</div>
+        </div>
+        <div class="frame-body">
+          <div class="phassa-spark-node" id="phassa3" onclick="openModal('f3_phassa')" title="Пхасса: ментальный контакт чужого смеха с эго-статусом"></div>
+
+          <!-- RUPA -->
+          <div class="split-col rupa-col">
+            <div class="col-header">
+              <span class="col-label rupa-label">Рупа (Соматика)</span>
+              <span class="col-sub" id="f3_rupa_sub">Лимбика / Вегетатика</span>
+            </div>
+            <div class="col-content">
+              <div class="stage-item" id="f3_r1" onclick="openModal('f3_r1')">
+                <div class="item-name" id="f3_r1_title">Соматический субстрат</div>
+                <div class="item-desc" id="f3_r1_desc">Амигдалярный спазм: сжатие диафрагмы, прилив жара к лицу, ком в горле.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NAMA -->
+          <div class="split-col nama-col">
+            <div class="col-header">
+              <span class="col-label nama-label">Нама (Опыт)</span>
+              <span class="col-sub" id="f3_nama_sub">Мано-двара 2</span>
+            </div>
+            <div class="col-content">
+              <!-- VINNYANA -->
+              <div class="stage-item" id="f3_n1" onclick="openModal('f3_n1')">
+                <div class="item-name">[Винньяна] Мано-винньяна</div>
+                <div class="item-desc" id="f3_n1_desc">Ментальное сознание освещает факт чужой насмешки за спиной.</div>
+              </div>
+
+              <!-- VEDANA -->
+              <div class="stage-item" id="f3_n2" onclick="openModal('f3_n2')">
+                <div class="item-name" id="f3_vedana_title">[Ведана] Доманасса</div>
+                <div class="item-desc" id="f3_vedana_desc">Укол стыда и уязвимости: ощущение социальной незащищенности.</div>
+              </div>
+
+              <!-- SANNYA -->
+              <div class="stage-item" id="f3_n3" onclick="openModal('f3_n3')">
+                <div class="item-name" id="f3_sannya_title">[Саннья] Искажение (Випалласа)</div>
+                <div class="item-desc" id="f3_sannya_desc">Ярлык: «Это смеются надо МНОЙ / Осуждение / Потеря авторитета».</div>
+              </div>
+
+              <!-- SANKHARA / FACTORS -->
+              <div class="factors-box reactive" id="f3_factors_box" onclick="openModal('f3_factors')">
+                <div class="factors-box-title" id="f3_factors_title">[САНКХАРА] АЙОНИСО-МАНАСИКАРА</div>
+                <div class="factors-list" id="f3_factors_list">
+                  <div class="factor-item"><span>•</span> <span><strong>Асми-мана:</strong> уязвленное самолюбие («Со мной нельзя так обращаться!»).</span></div>
+                  <div class="factor-item"><span>•</span> <span><strong>Доса:</strong> глухое раздражение, стыд и защитная агрессия.</span></div>
+                  <div class="factor-item"><span>•</span> <span><strong>Четана:</strong> импульс сжаться, замкнуться или огрызнуться.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRAME 4 -->
+      <div class="frame-card" id="frame4">
+        <div class="frame-header">
+          <div class="frame-header-top">
+            <div class="frame-title">
+              <span style="color:var(--reactive);" id="f4_dot">●</span>
+              <span id="f4_title_text">КАДР 4: Финал — Рекурсия</span>
+            </div>
+            <div class="frame-tag">750 – 1000 мс</div>
+          </div>
+          <div class="frame-subtitle" id="f4_subtitle">«Врата ума (Мано-двара 3): замыкание ума на пережитый стыд»</div>
+        </div>
+        <div class="frame-body">
+          <div class="phassa-spark-node" id="phassa4" onclick="openModal('f4_phassa')" title="Пхасса: ментальный контакт ума со своим же предыдущим аффектом"></div>
+
+          <!-- RUPA -->
+          <div class="split-col rupa-col">
+            <div class="col-header">
+              <span class="col-label rupa-label" id="f4_rupa_label">Рупа (Сеть DMN)</span>
+              <span class="col-sub" id="f4_rupa_sub">DMN / Симпатика</span>
+            </div>
+            <div class="col-content">
+              <div class="stage-item" id="f4_r1" onclick="openModal('f4_r1')">
+                <div class="item-name" id="f4_r1_title">Нейронный субстрат</div>
+                <div class="item-desc" id="f4_r1_desc">Пожар DMN (самокопание). Мышечный зажим плечевого пояса и шеи.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NAMA -->
+          <div class="split-col nama-col">
+            <div class="col-header">
+              <span class="col-label nama-label">Нама (Опыт)</span>
+              <span class="col-sub" id="f4_nama_sub">Мано-двара 3</span>
+            </div>
+            <div class="col-content">
+              <!-- VINNYANA -->
+              <div class="stage-item" id="f4_n1" onclick="openModal('f4_n1')">
+                <div class="item-name" id="f4_n1_title">[Винньяна] Рекурсивное сознание</div>
+                <div class="item-desc" id="f4_n1_desc">Ум перестал слышать реальность: он варится в чувстве собственного стыда.</div>
+              </div>
+
+              <!-- VEDANA -->
+              <div class="stage-item" id="f4_n2" onclick="openModal('f4_n2')">
+                <div class="item-name" id="f4_vedana_title">[Ведана] Вторичная Дуккха</div>
+                <div class="item-desc" id="f4_vedana_desc">Тяжелый осадок, липкое чувство неловкости, фоновое напряжение.</div>
+              </div>
+
+              <!-- SANNYA -->
+              <div class="stage-item" id="f4_n3" onclick="openModal('f4_n3')">
+                <div class="item-name" id="f4_sannya_title">[Саннья] Склеенный нарратив</div>
+                <div class="item-desc" id="f4_sannya_desc">Кристаллизация ролей: «Они токсичные снобы», «Я вечно позорюсь».</div>
+              </div>
+
+              <!-- SANKHARA / PAPANCHA BOX -->
+              <div class="papancha-box reactive" id="f4_papancha_box" onclick="openModal('f4_papancha')">
+                <div style="font-size:10px; font-weight:700; color:#FCA5A5;" id="f4_papancha_header">
+                  [САНКХАРА] ПАПАНЧА (Ментальная жвачка):
+                </div>
+                <div class="thought-bubble" id="tb1">«Что я опять не так сказал?..»</div>
+                <div class="thought-bubble" id="tb2">«Они точно переглядываются и смеются надо мной»</div>
+                <div class="thought-bubble" id="tb3">«Вечно я выгляжу нелепо. Надо было промолчать»</div>
+              </div>
+
+              <div class="culmination-verdict" id="culminationVerdict">
+                ИТОГ: ВЕКТОР САНСАРЫ (ВАТТА)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- POPUP DHARMA MODAL -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="modalTitle">Фактор опыта</div>
+          <div class="modal-pali" id="modalPali">Палийский термин</div>
+        </div>
+        <button class="modal-close" id="modalCloseBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section" style="border-left-color: var(--nama);">
+          <strong>Феноменология (Абхидхарма)</strong>
+          <span id="modalPhenom">Описание опыта от первого лица.</span>
+        </div>
+        <div class="modal-section" style="border-left-color: var(--rupa);">
+          <strong>Нейробиологический субстрат</strong>
+          <span id="modalNeuro">Корреляты в мозге и физиологии.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       KNOWLEDGE BASE / TOOLTIPS FOR MODAL POPUP
+       ===================================================================== */
+    const DHARMA_DB = {
+      // FRAME 1
+      f1_r1: {
+        title: "Акустический фронт",
+        pali: "Saddārammaṇa (Звуковой объект)",
+        phenom: "Чистая внешняя материя. В потоке опыта она еще не переживается как чей-то голос или смех — это объективные механические колебания воздуха.",
+        neuro: "Звуковая волна возбуждает барабанную перепонку и цепь слуховых косточек среднего уха."
+      },
+      f1_r2: {
+        title: "Сенсорный тракт",
+        pali: "Sota-pasāda → Vīthi",
+        phenom: "Организованная чувствительная материя передает возбуждение через цепочку проводников слуховой модальности.",
+        neuro: "Улитка (сота-пасада) → слуховой нерв → ядра ствола мозга → медиальное коленчатое тело (МКТ) таламуса → первичная слуховая кора A1."
+      },
+      f1_r3: {
+        title: "Инерция Рупы",
+        pali: "Rūpa-santati (След материи)",
+        phenom: "Физический процесс обладает большей инерцией, чем отдельная вспышка читты. Материальный отпечаток звука продолжает тлеть в анализаторе.",
+        neuro: "Остаточный нейрохимический след колебаний волосковых клеток улитки и постсинаптической деполяризации коры A1."
+      },
+      f1_n1: {
+        title: "Сота-винньяна",
+        pali: "Sota-viññāṇa (Слуховое сознание)",
+        phenom: "Чистый акт слуховой регистрации. Факт звука. Свет включился. Никаких концепций, источника или социального контекста.",
+        neuro: "Первичная тонотопическая активация коры A1. Звуковой стимул зарегистрирован в ЦНС."
+      },
+      f1_phassa: {
+        title: "Пхасса (Слуховой контакт)",
+        pali: "Sota-samphassa",
+        phenom: "Замыкание трех условий: акустическая волна (стимул) + улитка (орган) + сознание уха. Рождается элементарный факт звучания.",
+        neuro: "Фазово-частотная синхронизация МКТ таламуса с гранулярными слоями первичной слуховой коры."
+      },
+      f1_n2: {
+        title: "Упеккха-ведана",
+        pali: "Upekkhā-vedanā (Нейтральный тон)",
+        phenom: "Нейтральный аппаратный тон: сырые акустические частоты сами по себе индифферентны, они не ранят и не радуют.",
+        neuro: "Базовый гомеостатический уровень. Лимбическая система пока не подключена к анализу."
+      },
+      f1_n3: {
+        title: "Схватывание признака",
+        pali: "Saññā / Nimitta",
+        phenom: "Нимитта: детекция высоты тона, резкой прерывистости и фазового контраста. Образа людей еще нет.",
+        neuro: "Вторичная слуховая кора (A2, поясная зона). Выделение базовых частотно-временных признаков звука."
+      },
+      f1_n4: {
+        title: "Четана",
+        pali: "Cetanā (Координирующий импульс)",
+        phenom: "Автоматический волевой импульс удержания объекта и передачи пакета данных во врата ума.",
+        neuro: "Активация нижних холмиков четверохолмия: подготовка ориентировочного рефлекса слуха."
+      },
+
+      // FRAME 2
+      f2_r1: {
+        title: "Ассоциативная кора (STS и TPJ)",
+        pali: "Saddārammaṇa, Mano-dvāra",
+        phenom: "Акустический узор передаётся из первичной слуховой коры в зоны сборки смысла, где звук связывается с социальным контекстом и памятью.",
+        neuro: "Верхняя височная борозда (STS) и височно-теменной узел (TPJ): декодирование человеческой интонации, соотнесение смешка с социальными моделями."
+      },
+      f2_r2: {
+        title: "Рабочее пространство (PGNW)",
+        pali: "Dvāra-vīthi (Широковещание данных)",
+        phenom: "Пакет слуховых данных кристаллизуется и становится всеобщим содержанием ментального пространства.",
+        neuro: "Предиктивное глобальное нейронное рабочее пространство (PGNW, развитие модели GNWT): лобно-височная синхронизация и сличение предсказания с входящим паттерном."
+      },
+      f2_n1: {
+        title: "Мано-винньяна (Декодирование)",
+        pali: "Mano-viññāṇa (Ментальное сознание)",
+        phenom: "Ментальное сознание: акустический паттерн переведен во внутренний социальный код.",
+        neuro: "Сеть рабочей памяти и ассоциативная слуховая кора височной доли."
+      },
+      f2_phassa: {
+        title: "Пхасса (Контакт во вратах ума)",
+        pali: "Mano-samphassa",
+        phenom: "Ментальный контакт ума с акустическим образом памяти. Врата ума захватили смысловой объект.",
+        neuro: "Сопоставление звука смеха с библиотекой социальных интонаций в коре головного мозга."
+      },
+      f2_n2: {
+        title: "Когнитивная оценка",
+        pali: "Vedanā (Первичный тон смысла)",
+        phenom: "Легкий сдвиг в неприятный тон: сигнал предварительно помечен как потенциально недружелюбный.",
+        neuro: "Ранняя активация передней островковой доли на уровне детекции социальной неоднозначности."
+      },
+      f2_n3: {
+        title: "Саннья (Панньятти)",
+        pali: "Paññatti (Концептуальный ярлык)",
+        phenom: "Наложение ярлыка: прерывистые звуки склеиваются в концепт «Едкий смешок за спиной».",
+        neuro: "Семантический декодер височной коры: категоризация звука как насмешки."
+      },
+      f2_n4: {
+        title: "Четана + Витакка",
+        pali: "Cetanā + Vitakka",
+        phenom: "Волевой импульс и первичное направление мысли на оценку источника и контекста смеха.",
+        neuro: "Дорсолатеральная ПФК перенаправляет ресурсы внимания на исследование окружающей обстановки."
+      },
+
+      // FRAME 3
+      f3_r1: {
+        title: "Соматический субстрат (Кадр 3)",
+        pali: "Cittaja-rūpa / Kāya-saṅkhāra",
+        phenom: "Биологическое воплощение отклика: сжатие диафрагмы, прилив жара к щекам, ком в горле (при автопилоте) ЛИБО ровный пульс и свободное дыхание (при осознанности).",
+        neuro: "Реактивный путь: амигдала запускает симпатический разряд через гипоталамус (социальный стресс-ответ). Осознанный путь: вентромедиальная ПФК (vmPFC) осуществляет нисходящее торможение, сохраняя вагусный тонус."
+      },
+      f3_n1: {
+        title: "Мано-винньяна (Осознание оценки)",
+        pali: "Mano-viññāṇa (Мано-двара 2)",
+        phenom: "Ментальное сознание освещает распознанный образ «насмешки»: либо принимая его за реальную личную атаку (автопилот), либо видя в нём лишь очередное ментальное событие без присвоения (осознанность).",
+        neuro: "Стыковка сетей распознавания социального контекста с кортикальной сетью саморепрезентации."
+      },
+      f3_phassa: {
+        title: "Пхасса (Эго-контакт)",
+        pali: "Mano-samphassa",
+        phenom: "Ментальный контакт чужого смешка с образом Себя. Искра, запускающая развилку.",
+        neuro: "Синхронизация сети значимости (Salience Network) с узлами медиальной префронтальной коры."
+      },
+      f3_n2: {
+        title: "Ведана (Аффективный тон)",
+        pali: "Vedanā (Доманасса vs Сырой тон)",
+        phenom: "Реактивный: Доманасса — укол стыда, неловкости и уязвимости. Осознанный: телесный отклик (тепло, напряжение) регистрируется просто как сырой сенсорный сигнал без перехода в душевную муку.",
+        neuro: "Реактивный: дорсальная часть передней поясной коры (dACC — очаг социальной боли). Осознанный: передний островок регистрирует интероцепцию без гиперреакции поясной извилины."
+      },
+      f3_n3: {
+        title: "Саннья (Распознавание и ярлыки)",
+        pali: "Saññā (Випалласа vs Децентрация)",
+        phenom: "Реактивный (Випалласа): искаженный ярлык «Это смеются надо МНОЙ / меня осуждают». Осознанный (Децентрация): ярлык «Звук в комнате / чужая реакция / физиологический феномен, не затрагивающий мою сущность».",
+        neuro: "Реактивный: жесткая связка миндалины с самореферентной корой. Осознанный: когнитивная переоценка (reappraisal) за счет латеральной ПФК."
+      },
+      f3_factors: {
+        title: "Санкхара: Развилка внимания",
+        pali: "Saṅkhāra (Айонисо vs Йонисо)",
+        phenom: "Реактивный: Айонисо-манасикара (фокус на эго-защите), Асми-мана («Со мной нельзя так обращаться!»), Доса (глухое раздражение и стыд), Четана к оправданию/замыканию. Осознанный: Йонисо-манасикара (фокус на обусловленности), Сати и Пання (памятование о природе ума), Адоса (не-гнев), Четана к паузе.",
+        neuro: "Развилка: лимбический автоматизм защиты статуса против активации лобно-полюсной коры, выдерживающей тормозную паузу."
+      },
+
+      // FRAME 4
+      f4_r1: {
+        title: "Нейронный субстрат (Кадр 4)",
+        pali: "Papañca-vatthu vs Passaddhi",
+        phenom: "Реактивный: пожар Дефолт-системы (mPFC + PCC), фиксация зажима в шее и плечах. Осознанный: торможение DMN, доминирование сетей прямого опыта (SN / CEN), парасимпатический релиз через блуждающий нерв.",
+        neuro: "Реактивный: гиперактивность медиальной ПФК и задней поясной коры (руминация) + симпатическая активация. Осознанный: тренд к усилениею высокочастотной вариабельности сердечного ритма (ВСР) и снятие тонуса соматической мускулатуры."
+      },
+      f4_n1: {
+        title: "Мано-винньяна (Рекурсивное vs Открытое сознание)",
+        pali: "Mano-viññāṇa (Мано-двара 3)",
+        phenom: "Реактивный: объект сместился, ум воспринимает не внешний звук, а собственное чувство неловкости из Кадра 3 (рекурсивное замыкание). Осознанный: открытое сознание, внимание свободно пребывает в текущем моменте.",
+        neuro: "Реактивный: замкнутый контур рекуррентной активации между гиппокампом, рабочей памятью и эмоциональными центрами. Осознанный: гибкое переключение внимания без застревания."
+      },
+      f4_phassa: {
+        title: "Пхасса (Контакт с собственным аффектом)",
+        pali: "Dhamma-samphassa",
+        phenom: "Ментальный контакт ума со своим же предыдущим состоянием уязвленности или покоя.",
+        neuro: "Повторный входной сигнал (re-entrant signalling) в ассоциативных зонах коры."
+      },
+      f4_n2: {
+        title: "Вторичный чувственный тон",
+        pali: "Vedanā (Вторичная Дуккха vs Пассаддхи)",
+        phenom: "Реактивный: вторичная Дуккха — липкий осадок стыда, фоновое напряжение и подавленность. Осознанный: Пассаддхи и Сукха — тон глубокого успокоения, облегчения и прозрачного покоя.",
+        neuro: "Хронический кортизоловый фон социального стресса против ГАМК-опосредованного торможения."
+      },
+      f4_n3: {
+        title: "Саннья (Концептуализация)",
+        pali: "Saññā (Склеенный нарратив vs Аничча-саннья)",
+        phenom: "Реактивный: кристаллизация ролей («Они токсичные снобы», «Я вечно выгляжу нелепо»). Осознанный: Аничча-саннья — когнитивное расцепление: «Мысль — это просто мысль; звук угас, угрозы нет».",
+        neuro: "Семантическое связывание в височно-теменном узле против деактивации нарративных сетей метакогнитивным контролем."
+      },
+      f4_papancha: {
+        title: "Санкхара: Финальный вектор",
+        pali: "Papañca vs Tadanga-nirodha",
+        phenom: "Реактивный: Ментальная жвачка (Папанча) — бесконечное прокручивание ситуации. Вектор Сансары (Ватта). Осознанный: Самадхи и Упеккха (устойчивость, штиль, пауза выдержана). Вектор Ниродхи (Виватта) — цепь автоматизма разомкнута.",
+        neuro: "Зацикливание руминации в петлях DMN против устойчивой синхронизации сетей внимания и исполнительного контроля."
+      }
+    };
+
+    /* =====================================================================
+       STATE MANAGEMENT
+       ===================================================================== */
+    const state = {
+      currentTimeMs: 0,
+      isPlaying: false,
+      speed: 0.1,
+      mode: 'reactive', // 'reactive' | 'mindful'
+      lastTimestamp: null,
+      animationFrameId: null
+    };
+
+    // DOM Elements
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const playLabel = document.getElementById('playLabel');
+    const resetBtn = document.getElementById('resetBtn');
+    const scrubberTrack = document.getElementById('scrubberTrack');
+    const playheadFill = document.getElementById('playheadFill');
+    const playheadLine = document.getElementById('playheadLine');
+    const currentMsLabel = document.getElementById('currentMsLabel');
+    const currentStatusText = document.getElementById('currentStatusText');
+    const modeReactiveBtn = document.getElementById('modeReactiveBtn');
+    const modeMindfulBtn = document.getElementById('modeMindfulBtn');
+    const speedButtons = document.querySelectorAll('.speed-btn');
+
+    // Timeline segment labels
+    const seg3_label = document.getElementById('seg3_label');
+    const seg4_label = document.getElementById('seg4_label');
+
+    // Phassa nodes
+    const phassa1 = document.getElementById('phassa1');
+    const phassa2 = document.getElementById('phassa2');
+    const phassa3 = document.getElementById('phassa3');
+    const phassa4 = document.getElementById('phassa4');
+
+    // Arrow Overlay
+    const secondArrowPath = document.getElementById('secondArrowPath');
+    const arrowheadPolygon = document.getElementById('arrowheadPolygon');
+    const arrowBadge = document.getElementById('arrowBadge');
+
+    // Frame 3 Dynamic Elements
+    const f3_dot = document.getElementById('f3_dot');
+    const f3_title_text = document.getElementById('f3_title_text');
+    const f3_subtitle = document.getElementById('f3_subtitle');
+    const f3_rupa_sub = document.getElementById('f3_rupa_sub');
+    const f3_r1_title = document.getElementById('f3_r1_title');
+    const f3_r1_desc = document.getElementById('f3_r1_desc');
+    const f3_n1_desc = document.getElementById('f3_n1_desc');
+    const f3_vedana_title = document.getElementById('f3_vedana_title');
+    const f3_vedana_desc = document.getElementById('f3_vedana_desc');
+    const f3_sannya_title = document.getElementById('f3_sannya_title');
+    const f3_sannya_desc = document.getElementById('f3_sannya_desc');
+    const f3_factors_box = document.getElementById('f3_factors_box');
+    const f3_factors_title = document.getElementById('f3_factors_title');
+    const f3_factors_list = document.getElementById('f3_factors_list');
+
+    // Frame 4 Dynamic Elements
+    const f4_dot = document.getElementById('f4_dot');
+    const f4_title_text = document.getElementById('f4_title_text');
+    const f4_subtitle = document.getElementById('f4_subtitle');
+    const f4_rupa_label = document.getElementById('f4_rupa_label');
+    const f4_rupa_sub = document.getElementById('f4_rupa_sub');
+    const f4_r1_title = document.getElementById('f4_r1_title');
+    const f4_r1_desc = document.getElementById('f4_r1_desc');
+    const f4_n1_title = document.getElementById('f4_n1_title');
+    const f4_n1_desc = document.getElementById('f4_n1_desc');
+    const f4_vedana_title = document.getElementById('f4_vedana_title');
+    const f4_vedana_desc = document.getElementById('f4_vedana_desc');
+    const f4_sannya_title = document.getElementById('f4_sannya_title');
+    const f4_sannya_desc = document.getElementById('f4_sannya_desc');
+    const f4_papancha_box = document.getElementById('f4_papancha_box');
+    const f4_papancha_header = document.getElementById('f4_papancha_header');
+    const tb1 = document.getElementById('tb1');
+    const tb2 = document.getElementById('tb2');
+    const tb3 = document.getElementById('tb3');
+    const culminationVerdict = document.getElementById('culminationVerdict');
+
+    const frameCards = [
+      document.getElementById('frame1'),
+      document.getElementById('frame2'),
+      document.getElementById('frame3'),
+      document.getElementById('frame4')
+    ];
+
+    /* =====================================================================
+       RENDER LOGIC (KHANDHA SEQUENCING)
+       ===================================================================== */
+    function updatePlayhead(timeMs) {
+      const clamped = Math.max(0, Math.min(1000, timeMs));
+      state.currentTimeMs = clamped;
+      const pct = (clamped / 1000) * 100;
+
+      playheadFill.style.width = pct + '%';
+      playheadLine.style.left = pct + '%';
+      currentMsLabel.textContent = Math.round(clamped);
+
+      renderStateAtTime(clamped);
+    }
+
+    function renderStateAtTime(t) {
+      const isReactive = state.mode === 'reactive';
+
+      // Frame Card Focus
+      frameCards.forEach((c, i) => {
+        const start = i * 250;
+        const end = (i + 1) * 250;
+        if ((t >= start && t < end) || (i === 3 && t === 1000)) {
+          c.classList.add('active');
+        } else {
+          c.classList.remove('active');
+        }
+      });
+
+      // -------------------------------------------------------------
+      // FRAME 1: 0 - 250 ms (Слуховой контакт)
+      // -------------------------------------------------------------
+      const f1_r1 = document.getElementById('f1_r1');
+      const f1_r2 = document.getElementById('f1_r2');
+      const f1_r3 = document.getElementById('f1_r3');
+      const f1_n1 = document.getElementById('f1_n1');
+      const f1_n2 = document.getElementById('f1_n2');
+      const f1_n3 = document.getElementById('f1_n3');
+      const f1_n4 = document.getElementById('f1_n4');
+
+      if (t >= 15) f1_r1.classList.add('revealed', 'highlight-rupa'); else f1_r1.classList.remove('revealed', 'highlight-rupa');
+
+      // Рупа 2 + Винньяна 1 + Пхасса возникают одновременно
+      if (t >= 45) {
+        f1_r2.classList.add('revealed');
+        f1_n1.classList.add('revealed', 'highlight-nama');
+      } else {
+        f1_r2.classList.remove('revealed');
+        f1_n1.classList.remove('revealed', 'highlight-nama');
+      }
+
+      // Пхасса горит почти всё время кадра, гаснет за 25 мс до конца (225 мс)
+      if (t >= 45 && t <= 225) phassa1.classList.add('active'); else phassa1.classList.remove('active');
+
+      if (t >= 100) f1_n2.classList.add('revealed'); else f1_n2.classList.remove('revealed');
+      if (t >= 150) {
+        f1_r3.classList.add('revealed');
+        f1_n3.classList.add('revealed');
+      } else {
+        f1_r3.classList.remove('revealed');
+        f1_n3.classList.remove('revealed');
+      }
+      if (t >= 200) f1_n4.classList.add('revealed'); else f1_n4.classList.remove('revealed');
+
+      // -------------------------------------------------------------
+      // FRAME 2: 250 - 500 ms (Распознавание смешка)
+      // -------------------------------------------------------------
+      const f2_r1 = document.getElementById('f2_r1');
+      const f2_r2 = document.getElementById('f2_r2');
+      const f2_n1 = document.getElementById('f2_n1');
+      const f2_n2 = document.getElementById('f2_n2');
+      const f2_n3 = document.getElementById('f2_n3');
+      const f2_n4 = document.getElementById('f2_n4');
+
+      // Рупа + Винньяна + Пхасса
+      if (t >= 250) {
+        f2_r1.classList.add('revealed');
+        f2_n1.classList.add('revealed', 'highlight-nama');
+      } else {
+        f2_r1.classList.remove('revealed');
+        f2_n1.classList.remove('revealed', 'highlight-nama');
+      }
+
+      // Пхасса горит почти всё время кадра, гаснет за 25 мс до конца (475 мс)
+      if (t >= 250 && t <= 475) phassa2.classList.add('active'); else phassa2.classList.remove('active');
+
+      if (t >= 320) {
+        f2_r2.classList.add('revealed');
+        f2_n2.classList.add('revealed');
+      } else {
+        f2_r2.classList.remove('revealed');
+        f2_n2.classList.remove('revealed');
+      }
+
+      if (t >= 390) f2_n3.classList.add('revealed', 'highlight-nama'); else f2_n3.classList.remove('revealed', 'highlight-nama');
+      if (t >= 440) f2_n4.classList.add('revealed'); else f2_n4.classList.remove('revealed');
+
+      // -------------------------------------------------------------
+      // FRAME 3: 500 - 750 ms (Развилка)
+      // -------------------------------------------------------------
+      const f3_r1 = document.getElementById('f3_r1');
+      const f3_n1 = document.getElementById('f3_n1');
+      const f3_n2 = document.getElementById('f3_n2');
+      const f3_n3 = document.getElementById('f3_n3');
+
+      // Рупа + Винньяна + Пхасса возникают одновременно в 500 мс
+      if (t >= 500) {
+        f3_r1.classList.add('revealed');
+        f3_r1.className = isReactive ? 'stage-item revealed highlight-reactive' : 'stage-item revealed highlight-mindful';
+
+        f3_n1.classList.add('revealed');
+        f3_n1.className = isReactive ? 'stage-item revealed highlight-reactive' : 'stage-item revealed highlight-mindful';
+      } else {
+        f3_r1.classList.remove('revealed', 'highlight-reactive', 'highlight-mindful');
+        f3_n1.classList.remove('revealed', 'highlight-reactive', 'highlight-mindful');
+      }
+
+      // Пхасса горит почти всё время кадра, гаснет за 25 мс до конца (725 мс)
+      if (t >= 500 && t <= 725) phassa3.classList.add('active'); else phassa3.classList.remove('active');
+
+      // Ведана вспыхивает следующей
+      if (t >= 560) {
+        f3_n2.classList.add('revealed');
+        f3_n2.className = isReactive ? 'stage-item revealed highlight-reactive' : 'stage-item revealed highlight-mindful';
+      } else {
+        f3_n2.classList.remove('revealed', 'highlight-reactive', 'highlight-mindful');
+      }
+
+      // Саннья (распознавание/ярлык)
+      if (t >= 620) {
+        f3_n3.classList.add('revealed');
+        f3_n3.className = isReactive ? 'stage-item revealed highlight-reactive' : 'stage-item revealed highlight-mindful';
+      } else {
+        f3_n3.classList.remove('revealed', 'highlight-reactive', 'highlight-mindful');
+      }
+
+      // Санкхара (Волевой узел / Развилка внимания)
+      if (t >= 670) {
+        f3_factors_box.classList.add('revealed');
+      } else {
+        f3_factors_box.classList.remove('revealed');
+      }
+
+      // -------------------------------------------------------------
+      // FRAME 4: 750 - 1000 ms (Финал)
+      // -------------------------------------------------------------
+      const f4_r1 = document.getElementById('f4_r1');
+      const f4_n1 = document.getElementById('f4_n1');
+      const f4_n2 = document.getElementById('f4_n2');
+      const f4_n3 = document.getElementById('f4_n3');
+
+      // Рупа + Винньяна + Пхасса
+      if (t >= 750) {
+        f4_r1.classList.add('revealed');
+        f4_r1.className = isReactive ? 'stage-item revealed highlight-reactive' : 'stage-item revealed highlight-mindful';
+
+        f4_n1.classList.add('revealed');
+        f4_n1.className = isReactive ? 'stage-item revealed highlight-reactive' : 'stage-item revealed highlight-mindful';
+      } else {
+        f4_r1.classList.remove('revealed', 'highlight-reactive', 'highlight-mindful');
+        f4_n1.classList.remove('revealed', 'highlight-reactive', 'highlight-mindful');
+      }
+
+      // Пхасса горит почти всё время кадра, гаснет за 25 мс до конца (975 мс)
+      if (t >= 750 && t <= 975) phassa4.classList.add('active'); else phassa4.classList.remove('active');
+
+      // Вторичная Ведана
+      if (t >= 800) {
+        f4_n2.classList.add('revealed');
+        f4_n2.className = isReactive ? 'stage-item revealed highlight-reactive' : 'stage-item revealed highlight-mindful';
+      } else {
+        f4_n2.classList.remove('revealed', 'highlight-reactive', 'highlight-mindful');
+      }
+
+      // Концептуализация Саннья
+      if (t >= 845) {
+        f4_n3.classList.add('revealed');
+        f4_n3.className = isReactive ? 'stage-item revealed highlight-reactive' : 'stage-item revealed highlight-mindful';
+      } else {
+        f4_n3.classList.remove('revealed', 'highlight-reactive', 'highlight-mindful');
+      }
+
+      // Санкхара / Папанча / Самадхи
+      if (t >= 880) {
+        f4_papancha_box.classList.add('revealed');
+      } else {
+        f4_papancha_box.classList.remove('revealed');
+      }
+
+      // Каскад мыслей
+      if (t >= 890) tb1.classList.add('shown'); else tb1.classList.remove('shown');
+      if (t >= 925) tb2.classList.add('shown'); else tb2.classList.remove('shown');
+      if (t >= 955) tb3.classList.add('shown'); else tb3.classList.remove('shown');
+
+      // Вердикт
+      if (t >= 960) {
+        culminationVerdict.classList.add('shown');
+        if (isReactive) {
+          culminationVerdict.className = 'culmination-verdict shown verdict-samsara';
+          culminationVerdict.textContent = 'ИТОГ: ВЕКТОР САНСАРЫ (ВАТТА)';
+        } else {
+          culminationVerdict.className = 'culmination-verdict shown verdict-nirodha';
+          culminationVerdict.textContent = 'ИТОГ: ВЕКТОР НИРОДХИ (ВИВАТТА)';
+        }
+      } else {
+        culminationVerdict.classList.remove('shown');
+      }
+
+      // Отрисовка стрелки
+      renderDirectArrow(t, isReactive);
+
+      // Статус
+      updateStatusLabel(t, isReactive);
+    }
+
+    /* =====================================================================
+       ARROW LOGIC: FRAME 3 NAMA -> FRAME 4 NAMA
+       ===================================================================== */
+    function renderDirectArrow(t, isReactive) {
+      if (!isReactive || t < 680) {
+        secondArrowPath.style.opacity = '0';
+        secondArrowPath.removeAttribute('marker-end');
+        arrowheadPolygon.style.opacity = '0';
+        arrowBadge.classList.remove('shown');
+        return;
+      }
+
+      const gridRect = document.getElementById('framesGrid').getBoundingClientRect();
+      const srcEl = document.getElementById('f3_factors_box');
+      const dstEl = document.getElementById('f4_dot');
+
+      if (!srcEl || !dstEl) return;
+
+      const srcRect = srcEl.getBoundingClientRect();
+      const dstRect = dstEl.getBoundingClientRect();
+
+      const startX = srcRect.right - gridRect.left;
+      const startY = (srcRect.top - gridRect.top) + srcRect.height * 0.45;
+
+      const endX = (dstRect.left - gridRect.left) - 4;
+      const endY = (dstRect.top - gridRect.top) + dstRect.height * 0.5 + 4;
+
+      const deltaY = startY - endY;
+      const cp1X = startX + 45;
+      const cp1Y = startY - deltaY * 0.45;
+      const cp2X = endX - 35;
+      const cp2Y = endY + deltaY * 0.25;
+
+      const d = `M ${startX} ${startY} C ${cp1X} ${cp1Y}, ${cp2X} ${cp2Y}, ${endX} ${endY}`;
+      secondArrowPath.setAttribute('d', d);
+
+      const pathLen = secondArrowPath.getTotalLength() || 400;
+      const progress = Math.min(1, Math.max(0, (t - 680) / 200));
+
+      secondArrowPath.style.strokeDasharray = pathLen;
+      secondArrowPath.style.strokeDashoffset = pathLen * (1 - progress);
+      secondArrowPath.style.opacity = '1';
+
+      // Наконечник появляется только в самом конце анимации стрелки
+      if (progress >= 0.9) {
+        const headAlpha = Math.min(1, (progress - 0.9) / 0.1);
+        secondArrowPath.setAttribute('marker-end', 'url(#arrowhead)');
+        arrowheadPolygon.style.opacity = String(headAlpha);
+      } else {
+        secondArrowPath.removeAttribute('marker-end');
+        arrowheadPolygon.style.opacity = '0';
+      }
+
+      if (progress > 0.45) {
+        arrowBadge.style.left = `${(startX + endX) / 2 + 25}px`;
+        arrowBadge.style.top = `${(startY + endY) / 2 - 145}px`;
+        arrowBadge.classList.add('shown');
+      } else {
+        arrowBadge.classList.remove('shown');
+      }
+    }
+
+    function updateStatusLabel(t, isReactive) {
+      if (t < 250) {
+        currentStatusText.style.color = 'var(--rupa)';
+        currentStatusText.textContent = 'Слуховой контакт • Сырая акустика без смысла';
+      } else if (t < 500) {
+        currentStatusText.style.color = 'var(--nama)';
+        currentStatusText.textContent = 'Мано-двара 1 • Распознавание едкого смешка за спиной';
+      } else if (t < 750) {
+        currentStatusText.style.color = isReactive ? 'var(--reactive)' : 'var(--mindful)';
+        currentStatusText.textContent = isReactive 
+          ? 'Мано-двара 2 • Укол стыда и включение эго-защиты' 
+          : 'Мано-двара 2 • Мудрое внимание (Йонисо) и равностность';
+      } else {
+        currentStatusText.style.color = isReactive ? 'var(--reactive)' : 'var(--mindful)';
+        currentStatusText.textContent = isReactive 
+          ? 'Мано-двара 3 • Руминация и самоосуждение (Ватта)' 
+          : 'Мано-двара 3 • Пространство тишины и покой (Виватта)';
+      }
+    }
+
+    /* =====================================================================
+       SWITCHING MODES (REACTIVE VS MINDFUL)
+       ===================================================================== */
+    function setMode(newMode) {
+      state.mode = newMode;
+      if (newMode === 'reactive') {
+        modeReactiveBtn.className = 'mode-option active reactive';
+        modeMindfulBtn.className = 'mode-option';
+        playheadFill.classList.remove('mindful-flow');
+
+        // ТАЙМЛАЙН
+        seg3_label.textContent = 'Развилка и Укол стыда';
+        seg4_label.textContent = 'Финал — Папанча (Ватта)';
+
+        // КАДР 3 (Реактивный)
+        f3_dot.style.color = '#F97316';
+        f3_title_text.textContent = 'КАДР 3: Развилка и Укол стыда';
+        f3_subtitle.textContent = '«Врата ума (Мано-двара 2): смешок накладывается на образ Себя»';
+        f3_rupa_sub.textContent = 'Лимбика / Вегетатика';
+        f3_r1_title.textContent = 'Соматический субстрат';
+        f3_r1_desc.textContent = 'Амигдалярный спазм: сжатие диафрагмы, прилив жара к лицу, ком в горле.';
+        f3_n1_desc.textContent = 'Ментальное сознание освещает факт чужой насмешки за спиной.';
+
+        f3_vedana_title.textContent = '[Ведана] Доманасса';
+        f3_vedana_desc.textContent = 'Укол стыда и уязвимости: ощущение социальной незащищенности.';
+
+        f3_sannya_title.textContent = '[Саннья] Искажение (Випалласа)';
+        f3_sannya_desc.textContent = 'Ярлык: «Это смеются надо МНОЙ / Осуждение / Потеря авторитета».';
+
+        f3_factors_box.className = 'factors-box reactive';
+        f3_factors_title.textContent = '[САНКХАРА] АЙОНИСО-МАНАСИКАРА:';
+        f3_factors_list.innerHTML = `
+          <div class="factor-item"><span>•</span> <span><strong>Асми-мана:</strong> уязвленное самолюбие («Со мной нельзя так обращаться!»).</span></div>
+          <div class="factor-item"><span>•</span> <span><strong>Доса:</strong> глухое раздражение, стыд и защитная агрессия.</span></div>
+          <div class="factor-item"><span>•</span> <span><strong>Четана:</strong> импульс сжаться, замкнуться или огрызнуться.</span></div>
+        `;
+
+        // КАДР 4 (Реактивный)
+        f4_dot.style.color = 'var(--reactive)';
+        f4_title_text.textContent = 'КАДР 4: Финал — Рекурсия';
+        f4_subtitle.textContent = '«Врата ума (Мано-двара 3): замыкание ума на пережитый стыд»';
+        f4_rupa_label.textContent = 'Рупа (Сеть DMN)';
+        f4_rupa_sub.textContent = 'DMN / Симпатика';
+        f4_r1_title.textContent = 'Нейронный субстрат';
+        f4_r1_desc.textContent = 'Пожар DMN (самокопание). Мышечный зажим плечевого пояса и шеи.';
+
+        f4_n1_title.textContent = '[Винньяна] Рекурсивное сознание';
+        f4_n1_desc.textContent = 'Ум перестал слышать реальность: он варится в чувстве собственного стыда.';
+
+        f4_vedana_title.textContent = '[Ведана] Вторичная Дуккха';
+        f4_vedana_desc.textContent = 'Тяжелый осадок, липкое чувство неловкости, фоновое напряжение.';
+
+        f4_sannya_title.textContent = '[Саннья] Склеенный нарратив';
+        f4_sannya_desc.textContent = 'Кристаллизация ролей: «Они токсичные снобы», «Я вечно позорюсь».';
+
+        f4_papancha_box.className = 'papancha-box reactive';
+        f4_papancha_header.style.color = '#FCA5A5';
+        f4_papancha_header.textContent = '[САНКХАРА] ПАПАНЧА (Ментальная жвачка):';
+        tb1.className = 'thought-bubble';
+        tb1.textContent = '«Что я опять не так сказал?..»';
+        tb2.className = 'thought-bubble';
+        tb2.textContent = '«Они точно переглядываются и смеются надо мной»';
+        tb3.className = 'thought-bubble';
+        tb3.textContent = '«Вечно я выгляжу нелепо. Надо было промолчать»';
+      } else {
+        modeMindfulBtn.className = 'mode-option active mindful';
+        modeReactiveBtn.className = 'mode-option';
+        playheadFill.classList.add('mindful-flow');
+
+        // ТАЙМЛАЙН
+        seg3_label.textContent = 'Развилка — Децентрация';
+        seg4_label.textContent = 'Финал — Покой (Виватта)';
+
+        // КАДР 3 (Осознанный)
+        f3_dot.style.color = 'var(--mindful)';
+        f3_title_text.textContent = 'КАДР 3: Развилка — Децентрация';
+        f3_subtitle.textContent = '«Врата ума (Мано-двара 2): в слышимом — только слышимое»';
+        f3_rupa_sub.textContent = 'ПФК / Top-down';
+        f3_r1_title.textContent = 'Нисходящее торможение';
+        f3_r1_desc.textContent = 'вмПФК купирует спазм: ровное дыхание, микро-прилив тепла принимается без сжатия.';
+        f3_n1_desc.textContent = 'Ментальное сознание освещает звук и мысль о «насмешке» просто как ментальный объект.';
+
+        f3_vedana_title.textContent = '[Ведана] Сырой тон';
+        f3_vedana_desc.textContent = 'Телесный отклик зафиксирован просто как физиология, без перехода в душевную боль.';
+
+        f3_sannya_title.textContent = '[Саннья] Децентрация / Факт';
+        f3_sannya_desc.textContent = 'Ярлык: «Звук в комнате / чужая реакция, не определяющая меня».';
+
+        f3_factors_box.className = 'factors-box mindful';
+        f3_factors_title.textContent = '[САНКХАРА] ЙОНИСО-МАНАСИКАРА:';
+        f3_factors_list.innerHTML = `
+          <div class="factor-item"><span>•</span> <span><strong>Йонисо:</strong> внимание удерживает причинность, а не эго-фантазии.</span></div>
+          <div class="factor-item"><span>•</span> <span><strong>Сати & Пання:</strong> ясное видение: смех принадлежит другому, а не «мне».</span></div>
+          <div class="factor-item"><span>•</span> <span><strong>Адоса & Упеккха:</strong> отсутствие обиды и спокойная внутренняя пауза.</span></div>
+        `;
+
+        // КАДР 4 (Осознанный)
+        f4_dot.style.color = 'var(--mindful)';
+        f4_title_text.textContent = 'КАДР 4: Финал — Покой (Виватта)';
+        f4_subtitle.textContent = '«Врата ума (Мано-двара 3): возвращение в открытое внимание»';
+        f4_rupa_label.textContent = 'Рупа (Регуляция)';
+        f4_rupa_sub.textContent = 'SN / CEN / Вагус';
+        f4_r1_title.textContent = 'Торможение DMN';
+        f4_r1_desc.textContent = 'Сеть самокопания молчит. Плечи расслаблены, дыхание ровное.';
+
+        f4_n1_title.textContent = '[Винньяна] Открытое сознание';
+        f4_n1_desc.textContent = 'Ум свободен и открыт: внимание остается в настоящем моменте.';
+
+        f4_vedana_title.textContent = '[Ведана] Пассаддхи / Покой';
+        f4_vedana_desc.textContent = 'Тон чистого облегчения: инцидент исчерпан в момент возникновения.';
+
+        f4_sannya_title.textContent = '[Саннья] Аничча-саннья';
+        f4_sannya_desc.textContent = '«Звук возник и растворился. Угрозы нет, защищать некого».';
+
+        f4_papancha_box.className = 'papancha-box mindful';
+        f4_papancha_header.style.color = '#6EE7B7';
+        f4_papancha_header.textContent = '[САНКХАРА] САМАДХИ & УПЕККХА:';
+        tb1.className = 'thought-bubble mindful-flow';
+        tb1.textContent = '• Пауза выдержана: рефлекс оправдания остановлен';
+        tb2.className = 'thought-bubble mindful-flow';
+        tb2.textContent = '• Звук угас: нет угрозы, защищать некого';
+        tb3.className = 'thought-bubble mindful-flow';
+        tb3.textContent = '• Внимание возвращено к текущей задаче';
+      }
+
+      renderStateAtTime(state.currentTimeMs);
+    }
+
+    modeReactiveBtn.addEventListener('click', () => setMode('reactive'));
+    modeMindfulBtn.addEventListener('click', () => setMode('mindful'));
+
+    /* =====================================================================
+       PLAYBACK LOOP
+       ===================================================================== */
+    function play() {
+      if (state.currentTimeMs >= 1000) {
+        state.currentTimeMs = 0;
+      }
+      state.isPlaying = true;
+      state.lastTimestamp = performance.now();
+      playIcon.textContent = '⏸';
+      playLabel.textContent = 'Пауза';
+      state.animationFrameId = requestAnimationFrame(loop);
+    }
+
+    function pause() {
+      state.isPlaying = false;
+      playIcon.textContent = '▶';
+      playLabel.textContent = 'Старт';
+      if (state.animationFrameId) {
+        cancelAnimationFrame(state.animationFrameId);
+        state.animationFrameId = null;
+      }
+    }
+
+    function reset() {
+      pause();
+      updatePlayhead(0);
+    }
+
+    function loop(now) {
+      if (!state.isPlaying) return;
+
+      const delta = now - state.lastTimestamp;
+      state.lastTimestamp = now;
+
+      const advanceMs = delta * state.speed;
+      const nextTime = state.currentTimeMs + advanceMs;
+
+      if (nextTime >= 1000) {
+        updatePlayhead(1000);
+        pause();
+      } else {
+        updatePlayhead(nextTime);
+        state.animationFrameId = requestAnimationFrame(loop);
+      }
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (state.isPlaying) pause(); else play();
+    });
+
+    resetBtn.addEventListener('click', reset);
+
+    // Speed Controls
+    speedButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        speedButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.speed = parseFloat(btn.dataset.speed);
+      });
+    });
+
+    // Scrubber Drag
+    let isDragging = false;
+    function handleScrubberMove(e) {
+      const rect = scrubberTrack.getBoundingClientRect();
+      const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+      const pct = x / rect.width;
+      updatePlayhead(pct * 1000);
+    }
+
+    scrubberTrack.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      pause();
+      handleScrubberMove(e);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (isDragging) handleScrubberMove(e);
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    window.addEventListener('resize', () => {
+      renderStateAtTime(state.currentTimeMs);
+    });
+
+    /* =====================================================================
+       POPUP MODAL
+       ===================================================================== */
+    const infoModal = document.getElementById('infoModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalPali = document.getElementById('modalPali');
+    const modalPhenom = document.getElementById('modalPhenom');
+    const modalNeuro = document.getElementById('modalNeuro');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+    window.openModal = function(key) {
+      const data = DHARMA_DB[key];
+      if (!data) return;
+
+      pause();
+      modalTitle.textContent = data.title;
+      modalPali.textContent = data.pali;
+      modalPhenom.textContent = data.phenom;
+      modalNeuro.textContent = data.neuro;
+      infoModal.classList.add('open');
+    };
+
+    function closeModal() {
+      infoModal.classList.remove('open');
+    }
+
+    modalCloseBtn.addEventListener('click', closeModal);
+    infoModal.addEventListener('click', (e) => {
+      if (e.target === infoModal) closeModal();
+    });
+
+    // Initial render
+    updatePlayhead(0);
+  </script>
+</body>
+</html>
